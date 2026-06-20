@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UpGrow - Investment Growth Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- We include Chart.js for a beautiful, live-updating graph -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UpGrow Financial Dashboard</h1>
+            <p>Simulate long-term asset growth with compounding logic</p>
+        </header>
+
+        <div class="dashboard-grid">
+            <!-- Control Panel Inputs -->
+        <div class="control-panel">
+    <h3>UpGrow Tracking Engine</h3>
+    
+        <div class="input-group">
+    <label for="assetTracked">Tracked Financial Asset</label>
+        <input type="text" id="assetTracked" value="Parag Parikh Flexi Cap Fund" disabled style="background: #edf2f7; font-weight: bold; color: #4a5568;">
+    </div>
+
+    <div class="input-group">
+        <label for="initialCapital">Initial Capital (₹)</label>
+        <input type="number" id="initialCapital" value="100000">
+    </div>
+
+    <div class="input-group">
+        <label for="baseRate">Simulated Daily Growth Rate (%)</label>
+        <input type="range" id="baseRate" min="0" max="0.5" step="0.01" value="0.10">
+        <span id="baseRateVal">0.10%</span>
+    </div>
+
+    <div class="input-group">
+        <label for="boosterRate">Strategic Booster Trigger (%)</label>
+        <input type="range" id="boosterRate" min="0" max="1.5" step="0.05" value="0.70">
+        <span id="boosterRateVal">0.70%</span>
+    </div>
+
+    <button id="runSimBtn">Calculate Portfolio Path</button>
+            </div>
+
+            <!-- Visualization Outputs -->
+            <div class="display-panel">
+                <div class="metrics-row">
+                    <div class="card">
+                        <h4>Projected Ending Value</h4>
+                        <p id="endingValue">₹0</p>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
